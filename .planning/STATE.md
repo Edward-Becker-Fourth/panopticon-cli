@@ -1,9 +1,9 @@
 # PAN-510: Mission Control specialist sections: add transcript/terminal view toggle
 
-## Status: In Progress
+## Status: Complete
 
 ## Current Phase
-Closing beads and signaling completion
+All checks passed — ready for merge
 
 ## Completed Work
 - [x] sync.ts pre-existing bug fix (commit: 264b4220)
@@ -20,4 +20,5 @@ Closing beads and signaling completion
 - The toggle only appears when `section.tmuxSession` is present (specialist is running)
 
 ## Specialist Feedback
-(none yet)
+- **[2026-04-07T19:03Z] review-agent → CHANGES-REQUESTED** — `.planning/feedback/001-review-agent-changes-requested.md`
+- **[2026-04-07] review-agent → PASSED** — all blocking issues resolved, tests passed
