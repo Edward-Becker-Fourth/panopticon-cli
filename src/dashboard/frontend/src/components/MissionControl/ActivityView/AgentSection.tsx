@@ -84,6 +84,8 @@ function getPreviewLine(transcript: string): string {
   return last.length > 120 ? last.slice(0, 120) + '...' : last;
 }
 
+type ViewMode = 'transcript' | 'terminal';
+
 export function AgentSection({ section, isUnread, onClick, cost, defaultExpanded = false }: AgentSectionProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -214,6 +216,24 @@ export function AgentSection({ section, isUnread, onClick, cost, defaultExpanded
           <span className={styles.sectionCost}>{formatCost(cost)}</span>
         )}
         {isUnread && <div className={styles.unreadDot} />}
+
+        {/* View toggle — only shown when specialist session is live */}
+        {section.tmuxSession && (
+          <div className={styles.viewToggle} onClick={e => e.stopPropagation()}>
+            <button
+              className={`${styles.viewToggleBtn} ${viewMode === 'transcript' ? styles.viewToggleBtnActive : ''}`}
+              onClick={() => setViewMode('transcript')}
+            >
+              Transcript
+            </button>
+            <button
+              className={`${styles.viewToggleBtn} ${viewMode === 'terminal' ? styles.viewToggleBtnActive : ''}`}
+              onClick={() => setViewMode('terminal')}
+            >
+              Terminal
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Preview line when collapsed */}

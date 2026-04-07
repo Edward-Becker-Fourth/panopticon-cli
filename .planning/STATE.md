@@ -3,10 +3,10 @@
 ## Status: In Progress
 
 ## Current Phase
-Implementing bead feature-pan-489-gi2 (add viewMode state and toggle to AgentSection header)
+Committing AgentSection toggle + conditional rendering (beads gi2 + 0d8)
 
 ## Completed Work
-(none yet)
+- [x] sync.ts pre-existing bug fix (commit: 264b4220)
 
 ## Remaining Work
 - [ ] feature-pan-489-gi2: Add viewMode state and toggle to AgentSection header
