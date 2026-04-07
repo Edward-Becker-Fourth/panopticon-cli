@@ -17,6 +17,7 @@ interface MetricsSummaryData {
 
 interface HandoffStats {
   totalHandoffs: number;
+  todayEscalations: number;
   byTrigger: Record<string, number>;
   successRate: number;
 }
@@ -97,9 +98,7 @@ export function MetricsSummaryRow() {
 
   if (!metrics) return null;
 
-  const costEscalations = handoffStats
-    ? Object.values(handoffStats.byTrigger).reduce((sum, count) => sum + count, 0)
-    : 0;
+  const todayEscalations = handoffStats?.todayEscalations ?? 0;
 
   return (
     <div className="flex gap-3 mb-4 overflow-x-auto scrollbar-hide pb-1">
@@ -133,7 +132,8 @@ export function MetricsSummaryRow() {
       <MetricTile
         icon={<TrendingUp className="w-4 h-4" />}
         label="Escalations"
-        value={costEscalations}
+        value={todayEscalations}
+        subtext="model handoffs today"
         color="#c084fc"
       />
       <MetricTile
