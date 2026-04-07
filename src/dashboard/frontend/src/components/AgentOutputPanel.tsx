@@ -41,12 +41,14 @@ export function AgentOutputPanel({ agentId }: AgentOutputPanelProps) {
 
   const agent = useDashboardStore(selectAgentById(agentId));
   const specialist = parseSpecialistSession(agentId);
+  const [terminalFailed, setTerminalFailed] = useState(false);
 
   // Reset view mode when agent changes
   const [prevAgent, setPrevAgent] = useState(agentId);
   if (agentId !== prevAgent) {
     setPrevAgent(agentId);
     setViewMode('activity');
+    setTerminalFailed(false);
   }
 
   // Fetch specialist runtime state
@@ -116,7 +118,10 @@ export function AgentOutputPanel({ agentId }: AgentOutputPanelProps) {
           {specialist ? (
             specialistIsRunning ? (
               // Live specialist → show XTerminal
-              <XTerminal sessionName={agentId} />
+              <XTerminal
+                sessionName={agentId}
+                onDisconnect={() => setTerminalFailed(true)}
+              />
             ) : specialistConversation ? (
               // Down specialist → show JSONL conversation (same as Command Deck)
               <ConversationPanel conversation={specialistConversation} />
