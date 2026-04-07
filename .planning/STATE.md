@@ -3,14 +3,15 @@
 ## Status: In Progress
 
 ## Current Phase
-Committing AgentSection toggle + conditional rendering (beads gi2 + 0d8)
+Closing beads and signaling completion
 
 ## Completed Work
 - [x] sync.ts pre-existing bug fix (commit: 264b4220)
+- [x] feature-pan-489-gi2: Added viewMode state + Transcript/Terminal toggle to AgentSection header (commit: d663b7d4)
+- [x] feature-pan-489-0d8: Conditional XTerminal/transcript rendering based on viewMode (commit: d663b7d4)
 
 ## Remaining Work
-- [ ] feature-pan-489-gi2: Add viewMode state and toggle to AgentSection header
-- [ ] feature-pan-489-0d8: Render XTerminal or transcript based on viewMode in AgentSection
+(none)
 
 ## Key Decisions
 - Reuse existing `viewToggle`/`viewToggleBtn`/`viewToggleBtnActive` CSS classes from `mission-control.module.css` (already defined for ConversationPanel)
