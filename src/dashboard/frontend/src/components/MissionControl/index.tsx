@@ -50,9 +50,11 @@ async function fetchVersion(): Promise<{ version: string }> {
 
 interface MissionControlProps {
   issues?: Issue[];
+  /** Deep-link conversation ID — selects this conversation on mount */
+  convId?: string | null;
 }
 
-export function MissionControl({ issues = [] }: MissionControlProps) {
+export function MissionControl({ issues = [], convId }: MissionControlProps) {
   const [selectedFeature, setSelectedFeature] = useState<string | null>(null);
   const [selectedConversation, setSelectedConversation] = useState<string | null>(null);
   const [isDraft, setIsDraft] = useState(false);
@@ -105,6 +107,15 @@ export function MissionControl({ issues = [] }: MissionControlProps) {
     queryFn: fetchConversations,
     refetchInterval: 10000,
   });
+
+  // Select conversation by deep-link ID on mount
+  useEffect(() => {
+    if (!convId || conversations.length === 0) return;
+    const conv = conversations.find((c) => String(c.id) === convId);
+    if (conv) {
+      setSelectedConversation(conv.name);
+    }
+  }, [convId, conversations]);
 
   const handleSelectFeature = useCallback((issueId: string) => {
     setSelectedFeature(issueId);
