@@ -20,3 +20,5 @@ None
 
 ## Specialist Feedback
 None
+- **[2026-04-08T00:49Z] verification-gate → FAILED** — `.planning/feedback/001-verification-gate-failed.md`
+- **[2026-04-08T00:51Z] verification-gate → FAILED** — `.planning/feedback/002-verification-gate-failed.md`
