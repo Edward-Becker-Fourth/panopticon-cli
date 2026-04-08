@@ -19,6 +19,7 @@ const mockLinearUpdateState = vi.fn();
 const mockGitHubAddLabel = vi.fn();
 const mockGitHubRemoveLabel = vi.fn();
 const mockGitHubCloseIssue = vi.fn();
+const mockGitHubReopenIssue = vi.fn();
 const mockRallyUpdateState = vi.fn();
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -63,7 +64,7 @@ async function makeTestLayer() {
     addLabel: mockGitHubAddLabel,
     removeLabel: mockGitHubRemoveLabel,
     closeIssue: mockGitHubCloseIssue,
-    reopenIssue: vi.fn(),
+    reopenIssue: mockGitHubReopenIssue,
     ensureLabel: vi.fn(),
     addComment: vi.fn(),
     getComments: vi.fn(),
@@ -176,6 +177,7 @@ describe('IssueLifecycle Effect service', () => {
         prefix: 'APP',
         number: 42,
       });
+      mockGitHubReopenIssue.mockReturnValue(ok(undefined));
     });
 
     it('adds in-progress label and removes conflicting labels', async () => {
