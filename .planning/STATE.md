@@ -11,8 +11,7 @@ Planning documentation structure for PAN-572 (Progressive Polyrepo), PAN-573 (Fl
 - [x] Created `configuration/meta-repos.mdx` — Meta repo pattern guide
 
 ## Remaining Work
-- [ ] Update `configuration/polyrepo.mdx` — Add section pointing to progressive-polyrepo.mdx for 10+ repo projects
-- [ ] Update `configuration/polyrepo.mdx` — Add section pointing to progressive-polyrepo.mdx for 10+ repo projects
+- [x] Update `configuration/polyrepo.mdx` — Add section pointing to progressive-polyrepo.mdx for 10+ repo projects
 - [ ] Update `configuration/issue-trackers.mdx` — Add Rally ID format documentation
 - [ ] Update `configuration/projects.mdx` — Update with new fields (tracker, issue_prefixes, issue_pattern, progressive, etc.)
 - [ ] Update `docs/INDEX.md` — Add entries for new pages
